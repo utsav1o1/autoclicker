@@ -1,0 +1,201 @@
+:host {
+  all: initial;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap");
+
+.ac-target {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(circle at top left, #3b82f6, #1d4ed8);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family:
+    "Outfit",
+    -apple-system,
+    sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  cursor: grab;
+  user-select: none;
+  box-shadow:
+    0 8px 24px rgba(37, 99, 235, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  z-index: 2147483645;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.15s;
+}
+
+.ac-target:active {
+  cursor: grabbing;
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow:
+    0 12px 32px rgba(37, 99, 235, 0.7),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+.ac-target.active-run {
+  background: radial-gradient(circle at top left, #22c55e, #15803d);
+  box-shadow:
+    0 0 24px rgba(34, 197, 94, 0.8),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%) scale(1.15);
+  border-color: #fff;
+}
+
+.ac-target-swipe-start {
+  background: radial-gradient(circle at top left, #ef4444, #b91c1c);
+  box-shadow:
+    0 8px 24px rgba(239, 68, 68, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+.ac-target-swipe-start.active-run {
+  background: radial-gradient(circle at top left, #f87171, #ef4444);
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.8);
+}
+
+.ac-target-swipe-end {
+  background: radial-gradient(circle at top left, #f59e0b, #b45309);
+  box-shadow:
+    0 8px 24px rgba(245, 158, 11, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+.ac-target-swipe-end.active-run {
+  background: radial-gradient(circle at top left, #fbbf24, #f59e0b);
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.8);
+}
+
+.ac-svg-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2147483644;
+}
+
+.ac-swipe-line {
+  stroke: rgba(239, 68, 68, 0.85);
+  /* Red line to match start target */
+  stroke-width: 6;
+  fill: none;
+  stroke-dasharray: 12 8;
+  animation: march 0.8s linear infinite;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes march {
+  from {
+    stroke-dashoffset: 40;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Settings Popover pointing to the target */
+.ac-popover {
+  position: absolute;
+  background: rgba(18, 18, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  width: 180px;
+  font-family:
+    "Outfit",
+    -apple-system,
+    sans-serif;
+  font-size: 14px;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  z-index: 2147483646;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: slideUp 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ac-popover-title {
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #93c5fd;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 8px;
+  font-size: 15px;
+}
+
+.ac-input-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.ac-input-row label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+}
+
+.ac-input {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.ac-input:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
+}
+
+.ac-popover-close {
+  width: 100%;
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.ac-popover-close:hover {
+  background: #1d4ed8;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
