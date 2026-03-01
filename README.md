@@ -2,7 +2,7 @@
 
 A powerful, intuitive, and modern Chrome extension for automated clicking and scrolling with a direct-manipulation interface. Replicates the best features of popular mobile auto-clickers with a premium glassmorphic UI.
 
-![AutoClicker Preview](https://via.placeholder.com/800x450.png?text=Direct-Manipulation+AutoClicker+Preview)
+![AutoClicker Preview](https://drive.google.com/file/d/1CU3mQRL-oYlo7w-3FUHfhbjQ-i1X-zxv/view?usp=sharing)
 
 ## ✨ Features
 
